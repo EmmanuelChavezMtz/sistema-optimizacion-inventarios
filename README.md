@@ -10,6 +10,12 @@ Optimizar la gestión de inventario mediante el cálculo automático de:
 - **Stock de Seguridad**: Colchón de protección ante retrasos en entregas
 - **Recomendación de Compra**: Sugerencias automáticas de reabastecimiento
 
+## 📸 Vista Previa
+
+![Dashboard de Inventario](screenshots/dashboard.png)
+
+*Dashboard interactivo mostrando el estado del inventario*
+
 ## 📁 Estructura del Proyecto
 
 ```
