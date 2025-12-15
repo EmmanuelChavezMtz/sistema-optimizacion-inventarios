@@ -1,0 +1,254 @@
+/* Estilos generales para el cuerpo del documento */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+/* Estilos para la sección del encabezado */
+.header {
+    text-align: left; 
+    padding: 20px;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+/* Estilos para el contenedor del logo */
+.logo-container {
+    display: inline-block;
+    margin-right: 20px;
+}
+
+/* Estilos para la imagen del logo */
+.logo-container img {
+    width: 200px; 
+    height: 63px;
+    margin-right: 20px;
+}
+
+/* Estilos para la sección del título */
+.title {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Estilos para el título principal */
+h1 {
+    text-align: center; 
+    margin: 0 auto;
+}
+
+/* Estilos para la leyenda de colores */
+.legend p {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Estilos para la lista de la leyenda de colores */
+.legend ul {
+    padding: 0;
+    list-style-type: none;
+}
+
+/* Estilos para los elementos de la leyenda de colores */
+.legend li {
+    margin-bottom: 5px;
+}
+
+/* Estilos para los puntos de la leyenda de colores */
+.legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 5px;
+    border-radius: 50%;
+}
+
+/* Estilos para el formulario de búsqueda */
+form {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Estilos para el campo de búsqueda */
+#search_term {
+    width: 70%;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+/* Estilos para la tabla de datos */
+table {
+    width: 80%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+/* Estilos para las celdas de la tabla */
+th, td {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+}
+
+/* Estilos para las celdas de encabezado */
+th {
+    background-color: #f2f2f2;
+}
+
+/* Estilos para filas de datos según su estado */
+.below-min {
+    background-color: #d34240 !important;
+}
+
+.above-max {
+    background-color: #fbc05d !important;
+}
+
+.below-security {
+    background-color: #8f6277 !important;
+}
+
+/* Estilos para el contenedor de autocompletado */
+.ui-autocomplete {
+    max-height: 200px;
+    overflow-y: auto;
+    position: absolute;
+    background-color: #fff; 
+    border: 1px solid #ccc;
+}
+
+/* Estilos para los elementos de autocompletado */
+.ui-menu-item {
+    list-style-type: none;
+    padding: 8px;
+    border-bottom: 1px solid #ccc;
+    cursor: pointer;
+}
+
+/* Estilos para el último elemento de autocompletado */
+.ui-menu-item:last-child {
+    border-bottom: none;
+}
+
+/* Estilos al pasar el mouse sobre los elementos de autocompletado */
+.ui-menu-item:hover {
+    background-color: #e6e6e6;
+}
+
+/* Estilos para el enlace de regreso a la tabla completa */
+.back-to-table {
+    display: inline-block;
+    margin-left: 10px;
+    text-decoration: none;
+    color: #333;
+    padding: 5px;
+    background-color: #f2f2f2;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Estilos al pasar el mouse sobre el enlace de regreso */
+.back-to-table:hover {
+    background-color: #e6e6e6;
+}
+
+/* Estilos para el botón de búsqueda */
+.search-button {
+    display: inline-block;
+    margin-left: 10px; 
+    text-decoration: none;
+    color: #333;
+    padding: 5px;
+    font-size: 16px; 
+    background-color: #f2f2f2;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Estilos al pasar el mouse sobre el botón de búsqueda */
+.search-button:hover {
+    background-color: #e6e6e6;
+}
+
+/* Estilos para la sección de filtros */
+.filters {
+    text-align: center; 
+    margin-bottom: 20px;
+}
+
+/* Estilos para la etiqueta de los filtros */
+.filters label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Estilos para el contenedor del menú desplegable de filtros */
+#filter-select-container {
+    width: 80%;
+    margin: 0 auto;
+}
+
+/* Estilos para el menú desplegable de filtros */
+#filter-select {
+    width: 30%;
+    padding: 10px;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+/* Estilos para la leyenda */
+.legend {
+    text-align: center;
+}
+
+/* Estilos adicionales para la leyenda */
+.legend p {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Estilos para la lista de la leyenda en un diseño de fila */
+.legend ul {
+    padding: 0;
+    list-style-type: none;
+    display: flex; 
+    justify-content: center; 
+}
+
+/* Estilos para los elementos de la leyenda en un diseño de fila */
+.legend li {
+    margin-right: 10px; 
+}
+
+/* Estilos para los puntos de la leyenda de colores en un diseño de fila */
+.legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 5px;
+    border-radius: 50%;
+}
+
+/* Estilos para el contenedor de contadores */
+.counter-container {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 10px;
+}
+
+/* Estilos para cada elemento de contador */
+.counter-item {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+}
+
+/* Estilos para el espacio entre el ícono y el número en cada contador */
+.counter-item span {
+    margin-right: 5px;
+}

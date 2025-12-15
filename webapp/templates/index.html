@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración de metadatos y estilos -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/jquery-ui.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="{{ url_for('static', filename='js/autocomplete.js') }}"></script>
+    <title>Sistema de Análisis de Inventario</title>
+</head>
+<body>
+    <!-- Encabezado de la página -->
+    <div class="header">
+        <div class="logo-container">
+            <a href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo de la empresa">
+            </a>
+        </div>
+    </div>    
+
+    <!-- Título de la página -->
+    <div class="title">
+        <h1>Sistema de Análisis de Inventario</h1>
+    </div>
+
+    <!-- Leyenda de colores -->
+    <div class="legend">
+        <h2>Indicador de colores:</h2>
+        <ul>
+            <li><span class="legend-dot" style="background-color: #d34240;"></span> Existencia por debajo del Stock Mínimo</li>
+            <li><span class="legend-dot" style="background-color: #fbc05d;"></span> Existencia por encima del Stock Máximo</li>
+            <li><span class="legend-dot" style="background-color: #8f6277;"></span> Existencia por debajo del Stock de Seguridad</li>
+        </ul>
+        <ul>
+            <li><span class="legend-dot" style="background-color: #fff; border: 1px solid #000;"></span> Stock Óptimo</li>
+        </ul>
+    </div>    
+
+    <!-- Formulario de búsqueda -->
+    <form id="search-form" action="/search" method="POST">
+        <div class="search-container">
+            <!-- Entrada de texto para búsqueda -->
+            <input type="text" id="search_term" name="search_term" placeholder="Buscar por Claart o Descripción" required>
+            <!-- Botón de búsqueda -->
+            <button type="submit" class="search-button"><i class="fas fa-search"></i></button>
+            <!-- Enlace para volver a la tabla completa -->
+            <a href="/" class="back-to-table"><i class="fas fa-home"></i></a>
+        </div>
+        <!-- Filtros de búsqueda -->
+        <div class="filters">
+            <label for="filter-select" class="sr-only">Filtrar por:</label>
+            <!-- Menú desplegable para seleccionar una categoría de filtro -->
+            <select id="filter-select" name="filter_category" placeholder="Filtrar por">
+                <option value="" {% if not selected_category %}selected{% endif %}>Todos</option>
+                <option value="below-min" {% if selected_category == 'below-min' %}selected{% endif %}>Existencia por debajo del Stock Mínimo</option>
+                <option value="above-max" {% if selected_category == 'above-max' %}selected{% endif %}>Existencia por encima del Stock Máximo</option>
+                <option value="below-security" {% if selected_category == 'below-security' %}selected{% endif %}>Existencia por debajo del Stock de Seguridad</option>
+                <option value="optimal" {% if selected_category == 'optimal' %}selected{% endif %}>Stock Óptimo</option>
+            </select>
+        </div>
+        <!-- Datos de autocompletar -->
+        <input type="hidden" id="autocomplete_data" value="{{ autocomplete_data|tojson }}">
+    </form>
+
+    <!-- Contador de elementos en cada categoría -->
+    <div class="counter-container">
+        <div class="counter-item">
+            <span class="legend-dot" style="background-color: #d34240;"></span>
+            {{ total_below_min }}
+        </div>
+        <div class="counter-item">
+            <span class="legend-dot" style="background-color: #fbc05d;"></span>
+            {{ total_above_max }}
+        </div>
+        <div class="counter-item">
+            <span class="legend-dot" style="background-color: #8f6277;"></span>
+            {{ total_below_security }}
+        </div>
+        <div class="counter-item">
+            <span class="legend-dot" style="background-color: #fff; border: 1px solid #000;"></span>
+            {{ total_optimal }}
+        </div>
+    </div>
+
+    <!-- Tabla de datos -->
+    <table>
+        <thead>
+            <tr>
+                <th>Claart</th>
+                <th>Descripción</th>
+                <th>Existencia</th>
+                <th>Stock Mínimo</th>
+                <th>Stock Máximo</th> 
+                <th>Stock de Seguridad</th>
+                <th>Recomendación</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Ciclo para mostrar filas de datos -->
+            {% for row in data %}
+                <tr class="{{ row['status'] }}">
+                    <td>{{ row['Claart'] }}</td>
+                    <td>{{ row['Descripción'] }}</td>
+                    <td>{{ row['Existencia']|default('') }}</td>
+                    <td>{{ row['Stock Minimo']|default('') }}</td>
+                    <td>{{ row['Stock Maximo']|default('') }}</td>
+                    <td>{{ row['Stock de Seguridad']|default('') }}</td>
+                    <td>{{ row['Recomendacion']|default('') }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
